@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/contenedorConsumos"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvTituloConsumos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Detalles de tus consumos"
+        android:textSize="18sp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@android:color/black"/>
+
+    <TextView
+        android:id="@+id/tvFechaCorte"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tu fecha de corte es el: 25/10/2024"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif"
+        android:textColor="#737578"
+        android:layout_marginTop="4dp"/>
+
+    <!-- Aquí copias las tarjetas de Saldo y Datos que ya tenías -->
+</LinearLayout>
