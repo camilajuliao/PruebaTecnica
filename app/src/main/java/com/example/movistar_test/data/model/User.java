@@ -3,23 +3,24 @@ package com.example.movistar_test.data.model;
 import com.google.gson.annotations.SerializedName;
 
 public class User {
-    @SerializedName("ID")
+    @SerializedName("id")
     private int id;
 
-    @SerializedName("NAME")
+    @SerializedName("name")
     private String name;
 
-    @SerializedName("MAIL")
+    @SerializedName("mail")
     private String mail;
 
-    @SerializedName("NUMERO_MOVIL")
-    private String numero_movil;
+    @SerializedName("numero_movil")
+    private long numeroMovil;
 
-    public User(int id, String name, String mail, String numeroMovil) {
-        setId(id);
-        setName(name);
-        setMail(mail);
-        setNumero_movil(numeroMovil);
+
+    public User(int id, String name, String mail, long numeroMovil) {
+        this.id = id;
+        this.name = name;
+        this.mail = mail;
+        this.numeroMovil = numeroMovil;
     }
 
     public int getId() { return id; }
@@ -31,6 +32,10 @@ public class User {
     public String getMail() { return mail; }
     public void setMail(String mail) { this.mail = mail; }
 
-    public String getNumero_movil() { return numero_movil; }
-    public void setNumero_movil(String numero_movil) { this.numero_movil = numero_movil; }
+    public long getNumeroMovil() { return numeroMovil; }
+    public void setNumeroMovil(long numeroMovil) { this.numeroMovil = numeroMovil; }
+
+    public String getNumeroMovilAsString() {
+        return String.valueOf(numeroMovil);
+    }
 }

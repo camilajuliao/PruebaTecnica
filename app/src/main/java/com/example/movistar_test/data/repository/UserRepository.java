@@ -2,6 +2,9 @@ package com.example.movistar_test.data.repository;
 
 import com.example.movistar_test.data.endpoint.ApiService;
 import com.example.movistar_test.data.model.ApiResponse;
+import com.example.movistar_test.data.model.Cupos;
+import com.example.movistar_test.data.model.User;
+
 import java.util.List;
 import javax.inject.Inject;
 import retrofit2.Call;
@@ -17,7 +20,7 @@ public class UserRepository {
         this.apiService = apiService;
     }
 
-    public void getUsers(final ApiCallback<List<com.example.movistar_test.data.model.User>> callback) {
+    public void getUsers(final ApiCallback<List<User>> callback) {
         apiService.getAllUsers().enqueue(new Callback<ApiResponse>() {
             @Override
             public void onResponse(Call<ApiResponse> call, Response<ApiResponse> response) {

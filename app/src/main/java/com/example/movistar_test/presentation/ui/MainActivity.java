@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
         window.setStatusBarColor(Color.parseColor("#008EDD"));
         window.getDecorView().setSystemUiVisibility(0);
 
-        setContentView(R.layout.activity_cupo_detail);
+        setContentView(R.layout.activity_main);
 
         progressBar = findViewById(R.id.progressBar);
         errorTextView = findViewById(R.id.errorTextView);
@@ -111,14 +111,13 @@ public class MainActivity extends AppCompatActivity {
 
             TextView tvSaludo = findViewById(R.id.tvSaludo);
             TextView tvNumeroMovil = findViewById(R.id.tvNumeroMovil);
-            TextView tvTipoLinea = findViewById(R.id.tvTipoLinea);
 
             if (tvSaludo != null) {
                 tvSaludo.setText("¡Hola, " + firstUser.getName() + "!");
             }
 
-            if (tvNumeroMovil != null && firstUser.getNumero_movil() != null) {
-                tvNumeroMovil.setText(firstUser.getNumero_movil());
+            if (tvNumeroMovil != null) {
+                tvNumeroMovil.setText(firstUser.getNumeroMovilAsString());
             }
         }
     }

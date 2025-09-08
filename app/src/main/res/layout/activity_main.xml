@@ -6,54 +6,678 @@
     android:layout_height="match_parent"
     android:background="@android:color/white">
 
-    <include
-        android:id="@+id/includeHeader"
-        layout="@layout/header"
+    <LinearLayout
+        android:id="@+id/header"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/header_background"
+        android:padding="16dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent">
 
-    <include
-        android:id="@+id/includeBanner"
-        layout="@layout/banner_promo"
+        <TextView
+            android:id="@+id/tvSaludo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¡Hola, Fernando!"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-medium"
+            android:lineHeight="24sp"
+            android:letterSpacing="0"
+            android:layout_marginBottom="12dp"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            app:cardCornerRadius="8dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@android:color/darker_gray"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/iconMovil"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_phone"
+                    android:contentDescription="Icono móvil"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:id="@+id/tvNumeroMovil"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="04141234567"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:lineHeight="20sp"
+                        android:letterSpacing="0"
+                        android:textColor="@android:color/black"/>
+
+
+                    <TextView
+                        android:id="@+id/tvTipoLinea"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Prepago"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif"
+                        android:lineHeight="20sp"
+                        android:letterSpacing="0"
+                        android:textColor="#737578"/>
+
+                </LinearLayout>
+
+                <!-- Flecha desplegable -->
+                <ImageView
+                    android:id="@+id/iconExpand"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_arrow_drop_down"
+                    android:contentDescription="Expandir"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/bannerPromo"
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="26dp"
+        android:layout_marginEnd="16dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/banner_demo"/>
+    </androidx.cardview.widget.CardView>
+
+
+    <TextView
+        android:id="@+id/tvTituloConsumos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Detalles de tus consumos"
+        android:textSize="18sp"
+        android:fontFamily="sans-serif-medium"
+        android:lineHeight="24sp"
+        android:letterSpacing="0"
+        android:textStyle="normal"
+        android:textColor="@android:color/black"
+        app:layout_constraintTop_toBottomOf="@id/bannerPromo"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"/>
+
+
+    <TextView
+        android:id="@+id/tvFechaCorte"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tu fecha de corte es el: 25/10/2024"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif"
+        android:lineHeight="20sp"
+        android:letterSpacing="0"
+        android:textColor="#737578"
+        android:textAlignment="center"
+        app:layout_constraintTop_toBottomOf="@id/tvTituloConsumos"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"/>
+
+
+    <LinearLayout
+        android:id="@+id/contenedorConsumos"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/includeHeader"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        android:layout_margin="16dp"
+        app:layout_constraintTop_toBottomOf="@id/tvFechaCorte"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent">
 
-    <include
-        android:id="@+id/includeConsumos"
-        layout="@layout/consumos"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/includeBanner"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+            <FrameLayout
+                android:layout_width="116dp"
+                android:layout_height="134dp"
+                android:layout_marginEnd="8dp"
+                android:padding="1dp"
+                android:background="@drawable/card_border">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Saldo"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingTop="20dp"
+                    android:paddingBottom="20dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saldo"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0"
+                        android:lineHeight="20sp"
+                        android:gravity="center"
+                        android:textAlignment="center"/>
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Te quedan"
+                        android:textSize="12sp"
+                        android:textColor="#737578"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineHeight="16sp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:textAlignment="center"/>
+
+                    <FrameLayout
+                        android:layout_width="80dp"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/ic_arc_green"
+                            android:contentDescription="Indicador saldo"
+                            android:scaleType="fitXY"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Bs. 250"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/black"
+                            android:fontFamily="sans-serif-medium"
+                            android:textStyle="normal"
+                            android:lineHeight="20sp"
+                            android:letterSpacing="0"
+                            android:layout_gravity="center_horizontal|bottom"
+                            android:paddingBottom="2dp"
+                            android:gravity="center"
+                            android:textAlignment="center"/>
+
+                    </FrameLayout>
+
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="116dp"
+            android:layout_height="134dp"
+            android:layout_marginEnd="8dp"
+            android:padding="1dp"
+            android:background="@drawable/card_border">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Datos"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingTop="20dp"
+                    android:paddingBottom="20dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Datos"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0"
+                        android:lineHeight="20sp"
+                        android:gravity="center"
+                        android:textAlignment="center"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Te quedan"
+                        android:textSize="12sp"
+                        android:textColor="#737578"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineHeight="16sp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:textAlignment="center"/>
+
+
+                    <FrameLayout
+                        android:layout_width="80dp"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/ic_arc_blue"
+                            android:contentDescription="Indicador datos"
+                            android:scaleType="fitXY"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="3500 MB"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/black"
+                            android:fontFamily="sans-serif-medium"
+                            android:textStyle="normal"
+                            android:lineHeight="20sp"
+                            android:letterSpacing="0"
+                            android:layout_gravity="center_horizontal|bottom"
+                            android:paddingBottom="2dp"
+                            android:gravity="center"
+                            android:textAlignment="center"/>
+
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="de 5600"
+                        android:textSize="12sp"
+                        android:textColor="#6B6C6F"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineHeight="16sp"
+                        android:letterSpacing="0"
+                        android:gravity="center"
+                        android:textAlignment="center"/>
+
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </FrameLayout>
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvAccesosDirectos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Accesos directos"
+        android:textStyle="bold"
         android:textSize="16sp"
-        android:fontFamily="sans-serif-medium"
-        android:textColor="@android:color/black"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/includeConsumos"
+        app:layout_constraintTop_toBottomOf="@id/contenedorConsumos"
         app:layout_constraintStart_toStartOf="parent"/>
 
-    <include
-        android:id="@+id/includeAccesos"
-        layout="@layout/accesos"
+    <GridLayout
+        android:id="@+id/contenedorAccesosG"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:columnCount="2"
+        android:rowCount="2"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:alignmentMode="alignMargins"
+        android:useDefaultMargins="true"
         app:layout_constraintTop_toBottomOf="@id/tvAccesosDirectos"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="133dp"
+            android:layout_columnWeight="1"
+            android:padding="1dp"
+            android:background="@drawable/card_border"
+            android:clickable="true"
+            android:focusable="true"
+            android:onClick="onPlanesClick">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_planes"
+                        android:contentDescription="Icono Planes"
+                        android:layout_gravity="start"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Planes"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineSpacingExtra="6dp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="16dp"/>
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Opciones para ti"
+                        android:textColor="#737578"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineSpacingExtra="4dp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="4dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="133dp"
+            android:layout_columnWeight="1"
+            android:padding="1dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/card_border"
+            android:clickable="true"
+            android:focusable="true"
+            android:onClick="onContactoClick">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_contacto"
+                        android:contentDescription="Icono Contacto"
+                        android:layout_gravity="start"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Contáctanos"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineSpacingExtra="6dp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="16dp"/>
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Canales de gestión"
+                        android:textColor="#737578"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineSpacingExtra="4dp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="4dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="133dp"
+            android:layout_columnWeight="1"
+            android:padding="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_border"
+            android:clickable="true"
+            android:focusable="true"
+            android:onClick="onTiendaClick">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_tienda"
+                        android:contentDescription="Icono Tienda"
+                        android:layout_gravity="start"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tienda"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineSpacingExtra="6dp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="16dp"/>
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Compra una línea"
+                        android:textColor="#737578"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineSpacingExtra="4dp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="2dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="133dp"
+            android:layout_columnWeight="1"
+            android:padding="1dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_border"
+            android:clickable="true"
+            android:focusable="true"
+            android:onClick="onClubClick">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_club"
+                        android:contentDescription="Icono Club"
+                        android:layout_gravity="start"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Club Movistar"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineSpacingExtra="6dp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="16dp"/>
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Beneficios"
+                        android:textColor="#737578"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        android:lineSpacingExtra="4dp"
+                        android:letterSpacing="0"
+                        android:layout_marginTop="4dp"
+                       />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </FrameLayout>
+    </GridLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:indeterminateTint="#008EDD"
+        android:layout_margin="16dp"/>
+
+    <TextView
+        android:id="@+id/errorTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:padding="16dp"
+        android:visibility="gone"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:drawablePadding="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
+
+    <Button
+        android:id="@+id/btnRetry"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Reintentar"
+        android:visibility="gone"
+        android:backgroundTint="#008EDD"
+        android:textColor="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@+id/errorTextView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"
+        android:onClick="onRetryClick"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
 
 

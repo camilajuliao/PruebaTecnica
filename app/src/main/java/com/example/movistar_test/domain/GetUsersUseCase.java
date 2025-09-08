@@ -28,7 +28,7 @@ public class GetUsersUseCase {
                                 dataUser.getId(),
                                 dataUser.getName(),
                                 dataUser.getMail(),
-                                dataUser.getNumero_movil()
+                                dataUser.getNumeroMovil()
                         ));
                     }
                 }
