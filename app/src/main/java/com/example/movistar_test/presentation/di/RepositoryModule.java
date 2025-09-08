@@ -1,4 +1,4 @@
-package com.example.movistar_test.di;
+package com.example.movistar_test.presentation.di;
 
 import com.example.movistar_test.data.endpoint.ApiService;
 import com.example.movistar_test.data.repository.UserRepository;
